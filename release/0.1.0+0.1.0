@@ -1,0 +1,2 @@
+First release: the group mailer 0.1.0 with the secrets directus_password and
+mailbox_password, and the volume state for its delivery progress.

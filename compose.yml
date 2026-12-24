@@ -1,0 +1,68 @@
+---
+version: "3.8"
+
+# No Traefik route: GET /health is reachable only from the proxy network.
+services:
+  app:
+    image: ghcr.io/aileoia/masterdata-group-mailer:0.1.0
+    entrypoint: /abra-entrypoint.sh
+    command: ["serve"]
+    environment:
+      - DIRECTUS_DOMAIN
+      - DIRECTUS_EMAIL
+      - LIST_DOMAIN
+      - MAILBOX_USER
+      - IMAP_HOST
+      - IMAP_PORT
+      - IMAP_SECURITY
+      - SMTP_HOST
+      - SMTP_PORT
+      - SMTP_SECURITY
+      - SENDER
+      - RECIPIENT_HEADERS
+      - ALWAYS_ALLOWED
+      - POLL_INTERVAL
+      - PACE_SECONDS
+      - RETRY_SECONDS
+      - DIRECTUS_PASSWORD_FILE=/run/secrets/directus_password
+      - MAILBOX_PASSWORD_FILE=/run/secrets/mailbox_password
+    secrets:
+      - directus_password
+      - mailbox_password
+    configs:
+      - source: entrypoint
+        target: /abra-entrypoint.sh
+        mode: 0555
+    volumes:
+      - state:/var/lib/group-mailer
+    networks:
+      - proxy
+    deploy:
+      labels:
+        - "coop-cloud.${STACK_NAME}.version=0.1.0+0.1.0"
+    healthcheck:
+      test: ["CMD", "/abra-entrypoint.sh", "health"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  state:
+
+networks:
+  proxy:
+    external: true
+
+secrets:
+  directus_password:
+    name: ${STACK_NAME}_directus_password_${SECRET_DIRECTUS_PASSWORD_VERSION}
+    external: true
+  mailbox_password:
+    name: ${STACK_NAME}_mailbox_password_${SECRET_MAILBOX_PASSWORD_VERSION}
+    external: true
+
+configs:
+  entrypoint:
+    name: ${STACK_NAME}_entrypoint_${ENTRYPOINT_VERSION}
+    file: entrypoint.sh
