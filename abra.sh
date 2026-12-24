@@ -1,6 +1,6 @@
 # Set any config versions here
 # Docs: https://docs.coopcloud.tech/maintainers/handbook/#manage-configs
-export ENTRYPOINT_VERSION=v1
+export ENTRYPOINT_VERSION=v2
 
 # Handle the Catch-All inbox once now; add "-- --dry-run" to only print what
 # a cycle would do.

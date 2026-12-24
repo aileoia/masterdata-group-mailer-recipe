@@ -8,7 +8,7 @@
 # 'abra app run <domain> app /abra-entrypoint.sh append', so each one sees
 # the same settings.
 
-set -e
+set -o errexit
 
 stack_name() {
     printf '%s' "$1" | tr '.' '_'
