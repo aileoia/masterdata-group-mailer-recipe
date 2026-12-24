@@ -44,13 +44,13 @@ abra app config <domain>     # DIRECTUS_DOMAIN, DIRECTUS_EMAIL, LIST_DOMAIN, MAI
 abra app secret insert <domain> mailbox_password v1 <the mailbox's password>
 abra app secret generate <domain> directus_password v1
 abra app deploy <domain>
-abra app cmd <domain> app mail_once --dry-run
+abra app cmd <domain> app mail_once -- --dry-run
 ```
 
 ## Commands
 
-- `abra app cmd <domain> app mail_once [--dry-run]`: handle the inbox once
-  and print what happened.
+- `abra app cmd <domain> app mail_once [-- --dry-run]`: handle the inbox
+  once and print what happened; with `--dry-run`, only what would happen.
 - `abra app cmd <domain> app mail_health`: print the last cycles of the
   running service.
 - `abra app run <domain> app /abra-entrypoint.sh append < mail.eml`: put a
