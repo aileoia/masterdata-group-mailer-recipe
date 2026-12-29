@@ -21,8 +21,9 @@ The service looks into the Catch-All mailbox every `POLL_INTERVAL` seconds,
 reads the groups and their posting policies from Directus, and sends each
 member one copy from `MAILBOX_USER` (or `SENDER`) with `Reply-To` set to the
 original sender. Mail to no group, loops and automatic replies move to the
-folder `Ignoriert`, mail the posting policy refuses to `Abgelehnt`,
-distributed mail to `Verteilt`; nothing is answered or deleted. Delivery
+folder `Ignoriert`, mail the posting policy refuses to `Abgelehnt`, mail
+that cannot be read or sent to `Fehlerhaft`, distributed mail to `Verteilt`;
+nothing is answered or deleted. Delivery
 progress lives on the volume `state`, so a retry or a redeploy never sends
 a copy twice. It has no public route.
 

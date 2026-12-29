@@ -4,7 +4,7 @@ version: "3.8"
 # No Traefik route: GET /health is reachable only from the proxy network.
 services:
   app:
-    image: ghcr.io/aileoia/masterdata-group-mailer:0.1.1
+    image: ghcr.io/aileoia/masterdata-group-mailer:0.1.2
     entrypoint: /abra-entrypoint.sh
     command: ["serve"]
     environment:
@@ -39,7 +39,7 @@ services:
       - proxy
     deploy:
       labels:
-        - "coop-cloud.${STACK_NAME}.version=0.1.1+0.1.1"
+        - "coop-cloud.${STACK_NAME}.version=0.1.2+0.1.2"
     healthcheck:
       test: ["CMD", "/abra-entrypoint.sh", "health"]
       interval: 30s
