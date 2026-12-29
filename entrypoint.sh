@@ -1,8 +1,9 @@
 #!/bin/sh
 
-# Directus is reached on the proxy network under its swarm service name: the
-# stack name (the app's domain with dots turned into underscores) followed by
-# the service name "app". DIRECTUS_URL in the env file overrides this.
+# The gate in front of Grist is reached on the proxy network under its swarm
+# service name: the stack name (the app's domain with dots turned into
+# underscores) followed by the service name "gate". GRIST_URL in the
+# environment overrides this.
 #
 # Every command of the image goes through this script, also
 # 'abra app run <domain> app /abra-entrypoint.sh append', so each one sees
@@ -14,7 +15,7 @@ stack_name() {
     printf '%s' "$1" | tr '.' '_'
 }
 
-DIRECTUS_URL="${DIRECTUS_URL:-http://$(stack_name "${DIRECTUS_DOMAIN}")_app:8055}"
-export DIRECTUS_URL
+GRIST_URL="${GRIST_URL:-http://$(stack_name "${GRIST_DOMAIN}")_gate:8484}"
+export GRIST_URL
 
 exec group-mailer "$@"

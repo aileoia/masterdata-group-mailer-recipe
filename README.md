@@ -1,7 +1,7 @@
 # masterdata-group-mailer
 
 > Group mail for association master data: every `<group>@<domain>` reaches
-> the active members of that group in Directus, through one Catch-All
+> the active members of that group in Grist, through one Catch-All
 > mailbox and authenticated SMTP.
 
 <!-- metadata -->
@@ -18,12 +18,12 @@
 <!-- endmetadata -->
 
 The service looks into the Catch-All mailbox every `POLL_INTERVAL` seconds,
-reads the groups and their posting policies from Directus, and sends each
+reads the groups and their posting policies from Grist, and sends each
 member one copy from `MAILBOX_USER` (or `SENDER`) with `Reply-To` set to the
-original sender. Mail to no group, loops and automatic replies move to the
-folder `Ignoriert`, mail the posting policy refuses to `Abgelehnt`, mail
-that cannot be read or sent to `Fehlerhaft`, distributed mail to `Verteilt`;
-nothing is answered or deleted. Delivery
+original sender. Mail to no group or to a group without a mailing list, loops
+and automatic replies move to the folder `Ignoriert`, mail the posting policy
+refuses to `Abgelehnt`, mail that cannot be read or sent to `Fehlerhaft`,
+distributed mail to `Verteilt`; nothing is answered or deleted. Delivery
 progress lives on the volume `state`, so a retry or a redeploy never sends
 a copy twice. It has no public route.
 
@@ -32,18 +32,18 @@ a copy twice. It has no public route.
 - The mail provider delivers every address of `LIST_DOMAIN` to the mailbox
   `MAILBOX_USER` (a Catch-All), whose password is this app's secret
   `mailbox_password`.
-- Directus has the user `DIRECTUS_EMAIL` with the password of this app's
-  secret `directus_password`, and a policy that may read the master-data
-  collections.
-- Directus is deployed on the same server, on the `proxy` network.
+- Grist has a service account that may only read the master data; its API key
+  is this app's secret `grist_api_key`. Only Grist can make the key.
+- Grist is deployed on the same server, behind a gate: a service named `gate`
+  in Grist's stack that listens on port 8484 on the `proxy` network.
 
 ## Quick start
 
 ```sh
 abra app new github.com/aileoia/masterdata-group-mailer-recipe
-abra app config <domain>     # DIRECTUS_DOMAIN, DIRECTUS_EMAIL, LIST_DOMAIN, MAILBOX_USER
+abra app config <domain>     # GRIST_DOMAIN, LIST_DOMAIN, MAILBOX_USER
 abra app secret insert <domain> mailbox_password v1 <the mailbox's password>
-abra app secret generate <domain> directus_password v1
+abra app secret insert <domain> grist_api_key v1 <the service account's API key>
 abra app deploy <domain>
 abra app cmd <domain> app mail_once -- --dry-run
 ```

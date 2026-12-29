@@ -4,12 +4,12 @@ version: "3.8"
 # No Traefik route: GET /health is reachable only from the proxy network.
 services:
   app:
-    image: ghcr.io/aileoia/masterdata-group-mailer:0.1.2
+    image: ghcr.io/aileoia/masterdata-group-mailer:0.2.0
     entrypoint: /abra-entrypoint.sh
     command: ["serve"]
     environment:
-      - DIRECTUS_DOMAIN
-      - DIRECTUS_EMAIL
+      - GRIST_DOMAIN
+      - GRIST_DOCUMENT
       - LIST_DOMAIN
       - MAILBOX_USER
       - IMAP_HOST
@@ -24,10 +24,10 @@ services:
       - POLL_INTERVAL
       - PACE_SECONDS
       - RETRY_SECONDS
-      - DIRECTUS_PASSWORD_FILE=/run/secrets/directus_password
+      - GRIST_API_KEY_FILE=/run/secrets/grist_api_key
       - MAILBOX_PASSWORD_FILE=/run/secrets/mailbox_password
     secrets:
-      - directus_password
+      - grist_api_key
       - mailbox_password
     configs:
       - source: entrypoint
@@ -39,7 +39,7 @@ services:
       - proxy
     deploy:
       labels:
-        - "coop-cloud.${STACK_NAME}.version=0.1.2+0.1.2"
+        - "coop-cloud.${STACK_NAME}.version=0.2.0+0.2.0"
     healthcheck:
       test: ["CMD", "/abra-entrypoint.sh", "health"]
       interval: 30s
@@ -55,8 +55,8 @@ networks:
     external: true
 
 secrets:
-  directus_password:
-    name: ${STACK_NAME}_directus_password_${SECRET_DIRECTUS_PASSWORD_VERSION}
+  grist_api_key:
+    name: ${STACK_NAME}_grist_api_key_${SECRET_GRIST_API_KEY_VERSION}
     external: true
   mailbox_password:
     name: ${STACK_NAME}_mailbox_password_${SECRET_MAILBOX_PASSWORD_VERSION}
